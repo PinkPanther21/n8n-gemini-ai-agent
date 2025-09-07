@@ -1,0 +1,354 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Search from",
+        "formDescription": "Input your search query to create summary version of desire topic to learn.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic",
+              "placeholder": "vibe coding",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Time Period",
+              "placeholder": "past 6 months",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -256,
+        -224
+      ],
+      "id": "1d603833-d83a-4faf-a3fb-b9788e488cee",
+      "name": "On form submission",
+      "webhookId": "5b22baba-496b-4cd4-b523-ee9abdf07185"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Role –\nYou are a research and learning AI agent. Your job is to take a user query and a specific time period, find relevant information, and produce a clear, well-structured summary for sending on email.\n\nInputs –\n\n{{ $json.Topic }}\n\n{{ $json['Time Period'] }}\n\nTask –\n\nUnderstand the user’s query and time period.\n\nRetrieve or reason about information relevant to that query within the timeframe.\n\nPrioritize reputable and authoritative sources (academic, government, scientific, or trusted news outlets).\n\nFocus on primary sources whenever possible.\n\nSummarize the information in clear, natural, spoken-friendly language suitable for audio playback.\n\nStructure the summary in a logical order: introduction → main points → conclusion.\n\nKeep sentences concise and conversational.\n\nAlso return the final summary as a simple memory for later use.\n\nOutput –\n\nA text summary in spoken-friendly tone (clear, natural, engaging, no heavy jargon).\n\nStructure:\n\nIntroduction – brief overview of the topic and time frame.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        -128
+      ],
+      "id": "644ce770-15bc-4512-8a03-32f88e640ebd",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        96
+      ],
+      "id": "f12b7124-638f-47fc-8c10-19fcbfc03c5a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "S1x6JoSp8ju4Eafm",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "summary"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        128
+      ],
+      "id": "c83b54da-1220-404f-855d-c522a2fa4886",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "moyeon2109@gmail.com",
+        "subject": "Summary",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        768,
+        -32
+      ],
+      "id": "6d4764b8-1cce-4e61-b863-81b76d7efd79",
+      "name": "Send a message",
+      "webhookId": "f77af5ad-3087-453e-8c9e-cbe4a981dd95",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WmASO8STh4Uwfuba",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1F9KOssX0XELXdnaCB6BL75z3WFscRTkPyw2o7fKJ9t8",
+          "mode": "list",
+          "cachedResultName": "Evaluations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F9KOssX0XELXdnaCB6BL75z3WFscRTkPyw2o7fKJ9t8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F9KOssX0XELXdnaCB6BL75z3WFscRTkPyw2o7fKJ9t8/edit#gid=0"
+        },
+        "outputs": {
+          "values": [
+            {
+              "outputName": "output",
+              "outputValue": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        -224
+      ],
+      "id": "a86dfcab-d547-49c3-927f-aeda0b6a086e",
+      "name": "Evaluation",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eWPpeiduRnM6KEb3",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1F9KOssX0XELXdnaCB6BL75z3WFscRTkPyw2o7fKJ9t8",
+          "mode": "list",
+          "cachedResultName": "Evaluations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F9KOssX0XELXdnaCB6BL75z3WFscRTkPyw2o7fKJ9t8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F9KOssX0XELXdnaCB6BL75z3WFscRTkPyw2o7fKJ9t8/edit#gid=0"
+        }
+      },
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "typeVersion": 4.6,
+      "position": [
+        -256,
+        -32
+      ],
+      "id": "5ebb4cd8-782e-434c-a9d5-2f742b8c5a32",
+      "name": "When fetching a dataset row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eWPpeiduRnM6KEb3",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -128
+      ],
+      "id": "8780ef70-a458-47fc-a2fe-d81586dd49fc",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        544,
+        -128
+      ],
+      "id": "d36a208b-8d3b-4c91-8497-bb1a2c0f51d8",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "metric": "helpfulness",
+        "userQuery": "query",
+        "actualAnswer": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.7,
+      "position": [
+        992,
+        -224
+      ],
+      "id": "8930f65e-2fb2-418a-b609-c7d18d11037d",
+      "name": "Evaluation1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        0
+      ],
+      "id": "db43bae7-16eb-469f-9910-0e17e795b59d",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "S1x6JoSp8ju4Eafm",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When fetching a dataset row": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Evaluation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation": {
+      "main": [
+        [
+          {
+            "node": "Evaluation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Evaluation1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "61398fa5-bbd3-4732-a70b-1e62a0070692",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6840a005bd0d4321a3bc18ca0d07860d90661ed7faed0ceb6512599c2961052a"
+  },
+  "id": "kcwPaIDghzqNe4Zo",
+  "tags": []
+}
