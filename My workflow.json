@@ -81,7 +81,7 @@
     },
     {
       "parameters": {
-        "sendTo": "moyeon2109@gmail.com",
+        "sendTo": "YourEmail@gmail.com",
         "subject": "Summary",
         "message": "={{ $json.output }}",
         "options": {}
